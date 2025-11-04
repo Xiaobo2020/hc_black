@@ -1,0 +1,250 @@
+{
+  "name": "hc_black",
+  "displayName": "High Contrast Black",
+  "description": "A high-contrast black theme inspired by VSCode Dark High Contrast, optimized for terminal environments",
+  "version": "1.0.0",
+  "author": "xiaobo_wang",
+  "license": "MIT",
+  "repository": "https://github.com/yourusername/hc_black",
+  "colors": {
+    "base": {
+      "bg": {
+        "hex": "#000000",
+        "rgb": [0, 0, 0],
+        "hsl": [0, 0, 0],
+        "role": "Primary background color - pure black for maximum contrast"
+      },
+      "fg": {
+        "hex": "#FFFFFF",
+        "rgb": [255, 255, 255],
+        "hsl": [0, 0, 100],
+        "role": "Primary foreground color - pure white for maximum contrast"
+      }
+    },
+    "syntax": {
+      "comment": {
+        "hex": "#7ca668",
+        "rgb": [124, 166, 104],
+        "hsl": [100, 26, 53],
+        "role": "Comments - green for subtle yet readable annotations"
+      },
+      "blue": {
+        "hex": "#569cd6",
+        "rgb": [86, 156, 214],
+        "hsl": [207, 61, 59],
+        "role": "Keywords, types, storage, this - primary language constructs"
+      },
+      "cyan": {
+        "hex": "#4EC9B0",
+        "rgb": [78, 201, 176],
+        "hsl": [168, 52, 55],
+        "role": "Classes, types, namespaces, constructors - user-defined types"
+      },
+      "yellow": {
+        "hex": "#DCDCAA",
+        "rgb": [220, 220, 170],
+        "hsl": [60, 43, 76],
+        "role": "Functions, methods - callable identifiers"
+      },
+      "purple": {
+        "hex": "#C586C0",
+        "rgb": [197, 134, 192],
+        "hsl": [305, 35, 65],
+        "role": "Control flow keywords - if, for, while, return, break, continue"
+      },
+      "orange": {
+        "hex": "#ce9178",
+        "rgb": [206, 145, 120],
+        "hsl": [17, 47, 64],
+        "role": "Strings - text literals"
+      },
+      "light_blue": {
+        "hex": "#9cdcfe",
+        "rgb": [156, 220, 254],
+        "hsl": [201, 97, 80],
+        "role": "Variables, parameters, properties - identifiers"
+      },
+      "light_green": {
+        "hex": "#b5cea8",
+        "rgb": [181, 206, 168],
+        "hsl": [99, 27, 73],
+        "role": "Numbers, numeric literals"
+      },
+      "red": {
+        "hex": "#f44747",
+        "rgb": [244, 71, 71],
+        "hsl": [0, 89, 62],
+        "role": "Errors, invalid syntax, critical warnings"
+      },
+      "dark_red": {
+        "hex": "#d16969",
+        "rgb": [209, 105, 105],
+        "hsl": [0, 55, 62],
+        "role": "Regular expression strings"
+      },
+      "light_orange": {
+        "hex": "#d7ba7d",
+        "rgb": [215, 186, 125],
+        "hsl": [41, 52, 67],
+        "role": "CSS tags, special strings"
+      },
+      "magenta": {
+        "hex": "#b46695",
+        "rgb": [180, 102, 149],
+        "hsl": [324, 33, 55],
+        "role": "Regular expressions, special constants"
+      }
+    },
+    "ui": {
+      "gray": {
+        "hex": "#7c7c7c",
+        "rgb": [124, 124, 124],
+        "hsl": [0, 0, 49],
+        "role": "Inactive elements, whitespace characters, subtle UI elements"
+      },
+      "dark_gray": {
+        "hex": "#808080",
+        "rgb": [128, 128, 128],
+        "hsl": [0, 0, 50],
+        "role": "Brackets, delimiters, borders"
+      },
+      "light_gray": {
+        "hex": "#d4d4d4",
+        "rgb": [212, 212, 212],
+        "hsl": [0, 0, 83],
+        "role": "Operators, dimmed text, secondary content"
+      },
+      "selection": {
+        "hex": "#264F78",
+        "rgb": [38, 79, 120],
+        "hsl": [210, 52, 31],
+        "role": "Visual selection background - optimized from pure white for readability"
+      },
+      "visual": {
+        "hex": "#008000",
+        "rgb": [0, 128, 0],
+        "hsl": [120, 100, 25],
+        "role": "Highlight green - used for search matches, visual mode"
+      },
+      "indent_guide": {
+        "hex": "#404040",
+        "rgb": [64, 64, 64],
+        "hsl": [0, 0, 25],
+        "role": "Indent guides - subtle but visible"
+      },
+      "cursor_line": {
+        "hex": "#0a0a0a",
+        "rgb": [10, 10, 10],
+        "hsl": [0, 0, 4],
+        "role": "Current line highlight - very subtle against black background"
+      },
+      "color_column": {
+        "hex": "#1a1a1a",
+        "rgb": [26, 26, 26],
+        "hsl": [0, 0, 10],
+        "role": "Color column, folded text background"
+      },
+      "pmenu_bg": {
+        "hex": "#1a1a1a",
+        "rgb": [26, 26, 26],
+        "hsl": [0, 0, 10],
+        "role": "Popup menu background"
+      },
+      "statusline_bg": {
+        "hex": "#1a1a1a",
+        "rgb": [26, 26, 26],
+        "hsl": [0, 0, 10],
+        "role": "Status line background"
+      }
+    },
+    "git": {
+      "add": {
+        "hex": "#b5cea8",
+        "rgb": [181, 206, 168],
+        "hsl": [99, 27, 73],
+        "role": "Added lines, new files"
+      },
+      "change": {
+        "hex": "#569cd6",
+        "rgb": [86, 156, 214],
+        "hsl": [207, 61, 59],
+        "role": "Modified lines"
+      },
+      "delete": {
+        "hex": "#f44747",
+        "rgb": [244, 71, 71],
+        "hsl": [0, 89, 62],
+        "role": "Deleted lines"
+      }
+    },
+    "diagnostic": {
+      "error": {
+        "hex": "#f44747",
+        "rgb": [244, 71, 71],
+        "hsl": [0, 89, 62],
+        "role": "Error messages and highlights"
+      },
+      "warn": {
+        "hex": "#ce9178",
+        "rgb": [206, 145, 120],
+        "hsl": [17, 47, 64],
+        "role": "Warning messages"
+      },
+      "info": {
+        "hex": "#9cdcfe",
+        "rgb": [156, 220, 254],
+        "hsl": [201, 97, 80],
+        "role": "Info messages"
+      },
+      "hint": {
+        "hex": "#4EC9B0",
+        "rgb": [78, 201, 176],
+        "hsl": [168, 52, 55],
+        "role": "Hint messages"
+      },
+      "ok": {
+        "hex": "#b5cea8",
+        "rgb": [181, 206, 168],
+        "hsl": [99, 27, 73],
+        "role": "Success messages"
+      }
+    },
+    "terminal": {
+      "ansi": {
+        "black": "#000000",
+        "red": "#f44747",
+        "green": "#7ca668",
+        "yellow": "#DCDCAA",
+        "blue": "#569cd6",
+        "magenta": "#C586C0",
+        "cyan": "#4EC9B0",
+        "white": "#FFFFFF"
+      },
+      "bright": {
+        "black": "#808080",
+        "red": "#f44747",
+        "green": "#b5cea8",
+        "yellow": "#DCDCAA",
+        "blue": "#9cdcfe",
+        "magenta": "#C586C0",
+        "cyan": "#4EC9B0",
+        "white": "#FFFFFF"
+      }
+    }
+  },
+  "metadata": {
+    "created": "2025-11-04",
+    "updated": "2025-11-04",
+    "ports": [
+      "neovim",
+      "tmux"
+    ],
+    "tags": [
+      "dark",
+      "high-contrast",
+      "accessibility",
+      "black",
+      "terminal"
+    ]
+  }
+}
