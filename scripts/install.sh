@@ -91,18 +91,47 @@ echo ""
 
 NVIM_CONFIG="$HOME/.config/nvim"
 NVIM_COLORS="$NVIM_CONFIG/colors"
+NVIM_LUA="$NVIM_CONFIG/lua"
 
 if [ -d "$NVIM_CONFIG" ]; then
-    # Create colors directory if it doesn't exist
+    # Create necessary directories
     mkdir -p "$NVIM_COLORS"
+    mkdir -p "$NVIM_LUA"
 
-    # Copy colorscheme file
-    if [ -f "$PROJECT_ROOT/ports/neovim/hc_black.lua" ]; then
+    # Copy the modular plugin structure (v2.x)
+    if [ -d "$PROJECT_ROOT/ports/neovim/lua/hc_black" ]; then
+        print_info "Installing modular plugin structure (v2.x)..."
+
+        # Copy lua module
+        if [ -d "$NVIM_LUA/hc_black" ]; then
+            backup_file "$NVIM_LUA/hc_black"
+            rm -rf "$NVIM_LUA/hc_black"
+        fi
+        cp -r "$PROJECT_ROOT/ports/neovim/lua/hc_black" "$NVIM_LUA/"
+        print_success "Copied lua/hc_black module"
+
+        # Copy colors entry point
+        if [ -f "$PROJECT_ROOT/ports/neovim/colors/hc_black.lua" ]; then
+            backup_file "$NVIM_COLORS/hc_black.lua"
+            cp "$PROJECT_ROOT/ports/neovim/colors/hc_black.lua" "$NVIM_COLORS/"
+            print_success "Copied colors/hc_black.lua"
+        fi
+
+        # Copy plugin initialization
+        if [ -f "$PROJECT_ROOT/ports/neovim/plugin/hc_black.lua" ]; then
+            mkdir -p "$NVIM_CONFIG/plugin"
+            backup_file "$NVIM_CONFIG/plugin/hc_black.lua"
+            cp "$PROJECT_ROOT/ports/neovim/plugin/hc_black.lua" "$NVIM_CONFIG/plugin/"
+            print_success "Copied plugin/hc_black.lua"
+        fi
+    # Fallback to old structure (v1.x) if new structure doesn't exist
+    elif [ -f "$PROJECT_ROOT/ports/neovim/hc_black.lua" ]; then
+        print_info "Installing legacy colorscheme (v1.x)..."
         backup_file "$NVIM_COLORS/hc_black.lua"
         cp "$PROJECT_ROOT/ports/neovim/hc_black.lua" "$NVIM_COLORS/hc_black.lua"
         print_success "Copied hc_black.lua to $NVIM_COLORS/"
     else
-        print_error "Neovim colorscheme not found"
+        print_error "Neovim colorscheme files not found"
     fi
 
     # Check if using LazyVim
@@ -110,7 +139,28 @@ if [ -d "$NVIM_CONFIG" ]; then
     if [ -f "$LAZYVIM_COLORSCHEME" ]; then
         print_info "LazyVim detected"
         print_warning "Please manually update $LAZYVIM_COLORSCHEME"
-        print_warning "Set: colorscheme = \"hc_black\""
+        echo ""
+        echo "  Add the following configuration:"
+        echo ""
+        echo "  return {"
+        echo "    {"
+        echo "      \"hc_black\","
+        echo "      dir = \"~/.config/themes/hc_black/ports/neovim\","
+        echo "      lazy = false,"
+        echo "      priority = 1000,"
+        echo "      config = function()"
+        echo "        require(\"hc_black\").setup()"
+        echo "        vim.cmd(\"colorscheme hc_black\")"
+        echo "      end,"
+        echo "    },"
+        echo "    {"
+        echo "      \"LazyVim/LazyVim\","
+        echo "      opts = {"
+        echo "        colorscheme = \"hc_black\","
+        echo "      },"
+        echo "    },"
+        echo "  }"
+        echo ""
     fi
 
     print_success "Neovim theme installed"
@@ -166,6 +216,40 @@ fi
 echo ""
 
 # ========================================================================
+# Install iTerm2 Theme
+# ========================================================================
+
+echo "Installing iTerm2 color scheme..."
+echo ""
+
+if [ -f "$PROJECT_ROOT/ports/iterm2/hc_black.itermcolors" ]; then
+    print_success "iTerm2 color scheme found"
+    print_info "To install iTerm2 theme:"
+    echo ""
+    echo "  Method 1 (Quick):"
+    echo "    open $PROJECT_ROOT/ports/iterm2/hc_black.itermcolors"
+    echo ""
+    echo "  Method 2 (Manual):"
+    echo "    1. Open iTerm2 → Preferences (⌘+,)"
+    echo "    2. Go to Profiles → Colors"
+    echo "    3. Click 'Color Presets...' → 'Import...'"
+    echo "    4. Select: $PROJECT_ROOT/ports/iterm2/hc_black.itermcolors"
+    echo "    5. Choose 'hc_black' from 'Color Presets...'"
+    echo ""
+
+    # Ask if user wants to open the file now
+    if command -v open &> /dev/null; then
+        print_info "You can open the color scheme file now for quick installation"
+    fi
+
+    print_success "iTerm2 color scheme ready"
+else
+    print_warning "iTerm2 color scheme not found"
+fi
+
+echo ""
+
+# ========================================================================
 # Summary
 # ========================================================================
 
@@ -175,16 +259,33 @@ echo "========================================"
 echo ""
 echo "Next steps:"
 echo ""
-echo "For Neovim:"
+echo "For Neovim (Traditional):"
 echo "  1. Restart Neovim or run :colorscheme hc_black"
-echo "  2. If using LazyVim, update lua/plugins/colorscheme.lua"
+echo "  2. The theme will load automatically"
+echo ""
+echo "For Neovim (LazyVim):"
+echo "  1. Configure the theme in lua/plugins/colorscheme.lua"
+echo "     (See the LazyVim configuration example above)"
+echo "  2. Restart Neovim or run :Lazy reload hc_black"
+echo "  3. Use :colorscheme hc_black"
+echo ""
+echo "Available Commands:"
+echo "  :HcBlackReload  - Reload theme from disk"
+echo "  :HcBlackColors  - Show color palette"
+echo "  :HcBlackConfig  - Show current configuration"
 echo ""
 echo "For tmux:"
 echo "  1. Reload tmux: tmux source-file ~/.config/tmux/tmux.conf"
 echo "  2. Or restart tmux sessions"
 echo ""
+echo "For iTerm2:"
+echo "  1. Run: open $PROJECT_ROOT/ports/iterm2/hc_black.itermcolors"
+echo "  2. Or manually import in Preferences → Profiles → Colors"
+echo "  3. Select 'hc_black' from Color Presets"
+echo ""
 echo "For more information:"
-echo "  - Neovim: $PROJECT_ROOT/ports/neovim/README.md"
-echo "  - tmux:   $PROJECT_ROOT/ports/tmux/README.md"
+echo "  - Neovim:  $PROJECT_ROOT/ports/neovim/README.md"
+echo "  - tmux:    $PROJECT_ROOT/ports/tmux/README.md"
+echo "  - iTerm2:  $PROJECT_ROOT/ports/iterm2/README.md"
 echo "  - Palette: $PROJECT_ROOT/palette/README.md"
 echo ""

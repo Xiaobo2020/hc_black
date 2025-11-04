@@ -5,7 +5,7 @@ A professional, centrally-managed high-contrast theme system based on VSCode's D
 ## Features
 
 - **🎨 Centralized Color Palette** - Single source of truth for all colors
-- **🔌 Multiple Ports** - Neovim, tmux, and easily extensible to other tools
+- **🔌 Multiple Ports** - Neovim, tmux, iTerm2, and easily extensible to other tools
 - **♿ Accessibility First** - Maximum contrast (pure black + pure white) for readability
 - **🚀 Professional Quality** - Well-documented, tested, and maintainable
 - **🔧 Easy Management** - Automated scripts for installation, syncing, and validation
@@ -45,8 +45,11 @@ See [palette/README.md](palette/README.md) for complete color reference.
 │   │   ├── hc_black.lua
 │   │   ├── loader.lua
 │   │   └── README.md
-│   └── tmux/           # tmux theme
-│       ├── hc_black.tmux
+│   ├── tmux/           # tmux theme
+│   │   ├── hc_black.tmux
+│   │   └── README.md
+│   └── iterm2/         # iTerm2 color scheme
+│       ├── hc_black.itermcolors
 │       └── README.md
 ├── scripts/            # Automation tools
 │   ├── generate.sh    # Regenerate exports from colors.json
@@ -222,8 +225,9 @@ See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for detailed guidelines.
 
 ## Port-Specific Documentation
 
-- [Neovim Port](ports/neovim/README.md) - Full Neovim configuration guide
+- [Neovim Port](ports/neovim/README.md) - Full Neovim configuration guide (LazyVim compatible)
 - [tmux Port](ports/tmux/README.md) - tmux theme customization
+- [iTerm2 Port](ports/iterm2/README.md) - iTerm2 color scheme installation
 - [Color Palette](palette/README.md) - Complete color reference
 
 ## Design Principles
@@ -242,8 +246,9 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) for detailed version history.
 
 **Current Version**: 1.0.0 (2025-11-04)
 - Initial release
-- Neovim port with full Tree-sitter support
+- Neovim port with full Tree-sitter support (v2.0 - LazyVim compatible)
 - tmux port with Powerline arrows
+- iTerm2 color scheme
 - Centralized palette system
 - Automated management scripts
 
